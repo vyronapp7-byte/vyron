@@ -1,0 +1,860 @@
+/* VYRON 0.3 — the workout, previous sets and calendar form one desktop row. */
+.build-tag {
+  letter-spacing: 0.025em;
+  font: 700 11px Inter;
+  color: var(--vio);
+  border: 1px solid color-mix(in srgb, var(--vio) 26%, transparent);
+  background: color-mix(in srgb, var(--vio) 10%, transparent);
+  padding: 3px 6px;
+  border-radius: 6px;
+  transform: skewX(6deg);
+}
+.home {
+  --space: clamp(16px, 1.05vw, 24px);
+}
+.overview {
+  gap: var(--space);
+  grid-template-areas: "hero week" "tools tools" "chart plan" "share recent";
+}
+.overview .hero {
+  grid-area: hero;
+}
+.overview .lineup {
+  grid-area: plan;
+}
+.overview .week {
+  grid-area: week;
+}
+.overview .chart {
+  grid-area: chart;
+}
+.overview .distribution {
+  grid-area: share;
+}
+.overview .latest {
+  grid-area: recent;
+}
+.overview .card {
+  padding: clamp(18px, 1.35vw, 29px);
+  border-radius: 19px;
+}
+.overview .hero {
+  padding: clamp(22px, 1.9vw, 42px);
+}
+.home .heroact {
+  margin-top: 24px;
+}
+.focus-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 18px;
+}
+.focus-tags span {
+  background: #d6bbff16;
+  border: 1px solid #c69aff32;
+  color: #e2d7ff;
+  font: 550 12px Inter;
+  padding: 5px 10px;
+  border-radius: 7px;
+  backdrop-filter: blur(6px);
+}
+.home .hero h2 {
+  margin-top: 13px;
+}
+.home .days .planned,
+.home .days .filled {
+  position: relative;
+}
+.days .planned span:after {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--mint);
+  bottom: -7px;
+  position: absolute;
+}
+.days .today span.filled {
+  background: #8658ec;
+  box-shadow:
+    0 0 0 2px var(--surf),
+    0 0 0 3px var(--vio);
+  color: #fff;
+}
+.home .weeknumbers > div {
+  font-size: clamp(13px, 0.78vw, 16px);
+}
+.home .weeknumbers {
+  justify-content: space-evenly;
+  gap: 5px;
+}
+.home .weeknumbers > div + div {
+  padding-left: clamp(13px, 1.6vw, 36px);
+}
+.lineup,
+.distribution,
+.latest {
+  display: flex;
+  flex-direction: column;
+}
+.line-head,
+.ex-row,
+.ring-list button,
+.ring-footer,
+.toolrail button,
+.log-stats,
+.plan-list label,
+.plate-choices,
+.plate-list,
+.past-sets,
+.plate-preview {
+  display: flex;
+  align-items: center;
+}
+.line-head {
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--sub);
+  margin: 14px 0 6px;
+  padding-right: 21px;
+}
+.ex-list {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  max-height: clamp(216px, 13vw, 276px);
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--bd) transparent;
+}
+.ex-row {
+  flex: 1;
+  min-height: clamp(36px, 2.1vw, 46px);
+  gap: clamp(6px, 0.55vw, 12px);
+  width: 100%;
+  text-align: left;
+  font-size: clamp(13px, 0.73vw, 15px);
+  font-weight: 550;
+  border-radius: 6px;
+  padding: 0 2px;
+  transition: background 0.18s;
+}
+.ex-row + .ex-row {
+  border-top: 1px solid var(--bd);
+}
+.ex-num {
+  display: grid;
+  place-items: center;
+  background: color-mix(in srgb, var(--vio) 11%, transparent);
+  color: var(--vio);
+  font: 650 11px Inter;
+  min-width: 24px;
+  min-height: 22px;
+  border-radius: 6px;
+}
+.ex-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  margin-right: auto;
+}
+.ex-load {
+  color: var(--sub);
+  font-variant-numeric: tabular-nums;
+  font-weight: 450;
+  font-size: 0.94em;
+  flex: none;
+}
+.ex-row > svg {
+  color: var(--sub);
+  opacity: 0.75;
+}
+.ex-row:hover,
+.ring-list button:hover,
+.log-entry:hover {
+  background: var(--bd);
+}
+.ex-row:focus-visible {
+  outline-offset: -2px;
+}
+.placeholder {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  text-align: center;
+  padding: 18px 8px;
+}
+.placeholder > svg {
+  color: var(--vio);
+  width: 28px;
+  height: 28px;
+}
+.placeholder p {
+  margin: 12px 0 16px;
+  max-width: 31ch;
+}
+.toolrail {
+  grid-area: tools;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border: 1px solid var(--bd);
+  background: linear-gradient(100deg, #9876fa0b, transparent), var(--surf);
+  padding: 8px;
+  border-radius: 16px;
+}
+.toolrail button {
+  font: 600 clamp(13px, 0.75vw, 15px) Inter;
+  gap: 12px;
+  text-align: left;
+  justify-content: flex-start;
+  padding: 8px clamp(8px, 1vw, 24px);
+  position: relative;
+  border-radius: 10px;
+  transition: background 0.2s;
+}
+.toolrail button + button:before {
+  content: "";
+  position: absolute;
+  left: 0;
+  height: 60%;
+  border-left: 1px solid var(--bd);
+}
+.toolrail button > span {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  color: var(--vio);
+  background: color-mix(in srgb, currentColor 11%, transparent);
+}
+.toolrail button:nth-child(2) > span {
+  color: var(--mint);
+}
+.toolrail button:nth-child(3) > span {
+  color: #85aaff;
+}
+.toolrail button:nth-child(4) > span {
+  color: #f3ac71;
+}
+.toolrail button > svg {
+  margin-left: auto;
+  color: var(--sub);
+}
+.toolrail button:hover {
+  background: var(--bd);
+}
+.toolrail button:hover > svg {
+  color: var(--vio);
+  transform: translate(1px, -1px);
+}
+.home .chart > .row select,
+.distribution select {
+  font-size: 12px;
+  padding: 9px 8px;
+  height: 36px;
+  margin: 0;
+}
+.ring-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.07fr) minmax(124px, 1fr);
+  align-items: center;
+  gap: clamp(10px, 1.15vw, 26px);
+  padding: 16px 0;
+  flex: 1;
+}
+.ring {
+  position: relative;
+  aspect-ratio: 1;
+  width: 100%;
+  max-width: 210px;
+  justify-self: center;
+}
+.ring svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.ring circle {
+  transition:
+    opacity 0.2s,
+    stroke-width 0.2s;
+}
+.ring circle:not(:first-child) {
+  cursor: pointer;
+}
+.ring > div {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 1px;
+}
+.ring strong {
+  font: 800 clamp(25px, 1.7vw, 37px) Manrope;
+  letter-spacing: -0.05em;
+}
+.ring small {
+  font-size: 13px;
+}
+.ring-list {
+  display: grid;
+  gap: 1px;
+}
+.ring-list button {
+  width: 100%;
+  gap: 9px;
+  min-height: clamp(27px, 1.55vw, 34px);
+  font: 500 clamp(13px, 0.72vw, 15px) Inter;
+  border-radius: 7px;
+  padding: 2px 6px;
+}
+.ring-list button[aria-pressed="true"] {
+  background: var(--surf2);
+}
+.ring-list button > span {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+.ring-list b {
+  margin-left: auto;
+}
+.ring-footer {
+  gap: 7px;
+  min-height: 36px;
+  padding-top: 13px;
+  border-top: 1px solid var(--bd);
+  font-size: 13px;
+}
+div.ring-footer {
+  color: var(--sub);
+}
+.ring-footer svg {
+  color: var(--vio);
+}
+.home .latest .recent {
+  flex: 1;
+  padding-block: 12px;
+}
+.home .latest .recent:last-child {
+  padding-bottom: 0;
+}
+.home .latest .recent small {
+  flex-wrap: wrap;
+}
+.home .latest .recent .pic {
+  width: clamp(44px, 3vw, 63px);
+  height: clamp(44px, 3vw, 63px);
+}
+.home .latest .recent b {
+  font-size: clamp(14px, 0.84vw, 17px);
+}
+.home .latest .recent small {
+  font-size: clamp(12px, 0.68vw, 14px);
+}
+.home .grid {
+  gap: var(--space);
+}
+.home .line {
+  margin-top: 23px;
+}
+.home .line h3 {
+  font-size: 21px;
+}
+.home .routine {
+  padding: clamp(16px, 1.06vw, 25px);
+}
+.home .routine .grow small,
+.home .routine .quick-routine {
+  font-size: 13px;
+}
+.home .routine h3 {
+  font-size: 17px;
+}
+@media (min-width: 756px) {
+  .home {
+    max-width: 2320px;
+    padding-inline: clamp(20px, 2.2vw, 58px);
+    padding-top: clamp(22px, 1.65vw, 40px);
+  }
+  .home header {
+    margin-bottom: clamp(20px, 1.25vw, 28px);
+  }
+  .overview .chart {
+    min-height: 314px;
+  }
+}
+@media (min-width: 1340px) {
+  .overview {
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1.08fr) minmax(0, 1fr);
+    grid-template-areas: "hero plan week" "tools tools tools" "chart share recent";
+  }
+  .overview .week {
+    min-height: 0;
+  }
+}
+@media (min-width: 1650px) {
+  .home .routine .pic {
+    width: 68px;
+    height: 62px;
+  }
+  .home .overview h3 {
+    font-size: clamp(20px, 1.08vw, 24px);
+  }
+  .home .overview .hero h2 {
+    font-size: clamp(52px, 3.05vw, 68px);
+  }
+  .home .overview .week .row > span,
+  .home .overview .week .row b {
+    font-size: 15px;
+  }
+  .home .week .days span {
+    width: clamp(38px, 2.13vw, 48px);
+    height: clamp(38px, 2.13vw, 48px);
+    font-size: 15px;
+  }
+  .home .chart .amount {
+    font-size: 35px;
+  }
+  .home .plot small {
+    font-size: 12px;
+  }
+  .home .weeknumbers {
+    padding-top: 21px;
+  }
+}
+@media (min-width: 756px) and (max-width: 1339px) {
+  .overview {
+    grid-template-columns: minmax(0, 1.16fr) minmax(319px, 1fr);
+  }
+}
+@media (min-width: 1340px) and (max-width: 1510px),
+  (min-width: 756px) and (max-width: 1050px) {
+  .overview .days span {
+    width: 31px;
+    height: 31px;
+  }
+  .overview .heroact .btn {
+    padding-inline: 13px;
+    font-size: 13px;
+  }
+  .overview .weeknumbers > div {
+    font-size: 12px;
+  }
+  .overview .latest .recent {
+    gap: 9px;
+  }
+  .overview .latest .recent small {
+    gap: 5px;
+  }
+  .overview .distribution h3 {
+    font-size: 17px;
+  }
+  .overview .plot > small:nth-of-type(even) {
+    display: none;
+  }
+  .overview .plot > small:last-child {
+    display: block;
+  }
+}
+@media (max-width: 1110px) {
+  .toolrail button {
+    padding: 7px;
+    gap: 8px;
+    font-size: 12px;
+  }
+  .toolrail button > svg {
+    display: none;
+  }
+}
+@media (max-width: 755px) {
+  .home {
+    --space: 14px;
+  }
+  .overview {
+    grid-template-columns: 100%;
+    grid-template-areas: "hero" "tools" "plan" "week" "chart" "share" "recent";
+  }
+  .home .hero {
+    padding: 21px;
+  }
+  .home .heroact {
+    margin-top: 19px;
+  }
+  .focus-tags {
+    margin-top: 13px;
+  }
+  .focus-tags span {
+    font-size: 11px;
+    padding: 4px 8px;
+  }
+  .home .line h3 {
+    font-size: 18px;
+  }
+  .home .latest .recent {
+    min-height: 72px;
+  }
+  .toolrail {
+    grid-template-columns: 1fr 1fr;
+    padding: 5px;
+  }
+  .toolrail button > span {
+    width: 30px;
+    height: 30px;
+  }
+  .toolrail button:nth-child(3):before {
+    display: none;
+  }
+  .overview .ex-list {
+    max-height: 258px;
+  }
+  .ex-row {
+    min-height: 43px;
+  }
+  .overview .ring-list button {
+    min-height: 32px;
+  }
+}
+@media (max-width: 380px) {
+  .mobilebar {
+    gap: 4px;
+  }
+  .mobilebar .brand {
+    gap: 6px;
+    font-size: 17px;
+  }
+  .mobilebar .brand svg {
+    width: 25px;
+  }
+  .overview .card,
+  .home .hero {
+    padding: 14px;
+  }
+  .home .heroact .btn {
+    padding-inline: 9px;
+  }
+  .toolrail button {
+    font-size: 11.5px;
+  }
+  .ex-row {
+    font-size: 12px;
+  }
+  .ring-grid {
+    grid-template-columns: minmax(0, 1fr) 119px;
+  }
+  .ring-list button {
+    font-size: 12px;
+  }
+  .ring strong {
+    font-size: 22px;
+  }
+  .ring-footer {
+    font-size: 12px;
+  }
+  .distribution h3 {
+    font-size: 16px;
+  }
+  .distribution select {
+    font-size: 11px;
+    padding-inline: 5px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .toolrail {
+    animation: lift 0.32s ease-out 0.13s backwards;
+  }
+  .ring svg {
+    animation: ring-in 0.56s ease-out 0.12s backwards;
+  }
+  .plate-preview span {
+    animation: lift 0.25s ease-out;
+  }
+}
+@keyframes ring-in {
+  from {
+    transform: rotate(-30deg) scale(0.91);
+    opacity: 0;
+  }
+}
+
+/* Training tools */
+.log-stats {
+  gap: 10px;
+}
+.log-stats > div {
+  flex: 1;
+  background: var(--surf2);
+  padding: 14px;
+  border-radius: 12px;
+}
+.log-stats strong {
+  display: block;
+  font: 750 20px Manrope;
+  margin-top: 3px;
+}
+.log-entry {
+  width: 100%;
+  text-align: left;
+  border-top: 1px solid var(--bd);
+  padding: 15px 3px;
+}
+.past-sets,
+.plate-choices,
+.plate-list {
+  gap: 7px;
+  flex-wrap: wrap;
+}
+.past-sets span,
+.plate-list b,
+.plate-choices button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 7px 9px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 550;
+  background: var(--surf2);
+  font-variant-numeric: tabular-nums;
+}
+.past-sets {
+  margin-top: 10px;
+}
+.plan-list {
+  margin: 0 0 18px;
+}
+.plan-list label {
+  border-top: 1px solid var(--bd);
+  padding: 8px 0;
+  gap: 12px;
+  justify-content: space-between;
+}
+.plan-list span {
+  display: grid;
+  gap: 3px;
+  text-transform: capitalize;
+}
+.plan-list select {
+  width: 61%;
+  min-width: 0;
+}
+.calc-fields {
+  display: grid;
+  gap: 15px;
+  grid-template-columns: 1fr 1fr;
+}
+.calc-fields label {
+  font-size: 13px;
+  font-weight: 600;
+  min-width: 0;
+}
+.calc-fields :is(input, select) {
+  margin-top: 8px;
+  width: 100%;
+  height: 46px;
+  font-size: 16px;
+}
+.plate-choices button {
+  border: 1px solid var(--bd);
+  min-width: 43px;
+  min-height: 40px;
+  font-size: 13px;
+}
+.plate-choices button[aria-pressed="true"] {
+  color: var(--vio);
+  background: color-mix(in srgb, var(--vio) 10%, var(--surf));
+  border-color: color-mix(in srgb, var(--vio) 40%, transparent);
+}
+.plate-result {
+  background: var(--bg);
+  border-radius: 16px;
+  padding: 18px;
+  margin-top: 20px;
+}
+.plate-result .row {
+  flex-wrap: wrap;
+}
+.plate-result strong {
+  color: var(--mint);
+}
+.plate-result p {
+  margin-bottom: 0;
+}
+.plate-result p:only-child {
+  margin: 0;
+  font-size: 13px;
+}
+.plate-list {
+  margin-top: 14px;
+}
+.plate-preview {
+  position: relative;
+  min-height: 94px;
+  margin-top: 14px;
+  justify-content: center;
+  gap: 3px;
+  isolation: isolate;
+}
+.plate-preview:before {
+  content: "";
+  position: absolute;
+  inset: auto 0;
+  height: 9px;
+  border-radius: 4px;
+  background: linear-gradient(#c9c8d3, #888795 60%, #575568);
+  z-index: -1;
+}
+.plate-preview div {
+  width: 25%;
+  flex-shrink: 4;
+  min-width: 17px;
+}
+.plate-preview span {
+  color: #161620;
+  font: 700 11px Inter;
+  letter-spacing: -0.04em;
+  writing-mode: vertical-rl;
+  display: grid;
+  place-items: center;
+  min-width: 14px;
+  width: 26px;
+  border-radius: 4px;
+  box-shadow: inset 0 -3px 1px #0001;
+}
+@media (max-width: 425px) {
+  .log-stats {
+    gap: 6px;
+  }
+  .log-stats > div {
+    padding: 9px;
+  }
+  .log-stats strong {
+    font-size: 16px;
+  }
+  .log-stats small {
+    font-size: 11px;
+  }
+  .plan-list select {
+    padding-inline: 6px;
+  }
+  .plate-preview span {
+    min-width: 8px;
+    font-size: 10px;
+  }
+  .plate-result {
+    padding: 12px;
+  }
+}
+
+.side-month {
+  display: none;
+}
+@media (min-height: 1070px) and (min-width: 1350px) {
+  .side-month {
+    display: block;
+    border-top: 1px solid var(--bd);
+    padding: 17px 6px 0;
+    margin-top: 3px;
+  }
+  .side-month .row {
+    gap: 4px;
+  }
+  .side-month .row button {
+    height: 27px;
+    padding: 0 3px;
+    display: grid;
+    place-items: center;
+  }
+  .side-month .row svg {
+    color: var(--sub);
+  }
+  .side-month .month-label {
+    display: block !important;
+    text-align: left;
+    flex: 1;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .month-label::first-letter {
+    text-transform: uppercase;
+  }
+  .mini-days {
+    margin: 10px 0 15px;
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    justify-items: center;
+    row-gap: 3px;
+  }
+  .mini-days small {
+    font-size: 11px;
+    padding: 3px 0;
+  }
+  .mini-days button {
+    font-size: 12px;
+    width: 26px;
+    height: 26px;
+    border-radius: 8px;
+    position: relative;
+  }
+  .mini-days .did {
+    background: color-mix(in srgb, var(--vio) 19%, transparent);
+    color: var(--vio);
+    font-weight: 650;
+  }
+  .mini-days [aria-current="date"] {
+    outline: 1px solid var(--vio);
+    outline-offset: -1px;
+  }
+  .mini-days .will:after {
+    content: "";
+    position: absolute;
+    bottom: 1px;
+    left: calc(50% - 2px);
+    background: var(--mint);
+    height: 4px;
+    width: 4px;
+    border-radius: 50%;
+  }
+  .mini-days button:hover {
+    background: var(--surf2);
+    color: var(--text);
+  }
+  .month-key,
+  .month-key span {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    justify-content: center;
+  }
+  .month-key {
+    color: var(--sub);
+    font-size: 11px;
+    gap: 14px;
+  }
+  .month-key span:before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--vio);
+  }
+  .month-key span + span:before {
+    background: var(--mint);
+  }
+}
+@media (min-width: 996px) and (max-width: 1210px) {
+  aside .brand {
+    gap: 6px;
+    font-size: 19px;
+    padding-left: 4px;
+  }
+  aside .brand svg {
+    width: 29px;
+  }
+}

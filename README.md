@@ -4,7 +4,7 @@ VYRON es una aplicación para organizar rutinas de gimnasio, registrar cada seri
 
 ## Qué hace
 
-La versión 0.3 permite planificar la semana, anotar pesos y repeticiones y consultar gráficas de actividad. La interfaz todavía no está incluida en esta rama. El [servidor publicado](server.mjs) implementa estas funciones:
+La versión 0.3 permite planificar la semana, anotar pesos y repeticiones y consultar gráficas de actividad. El [servidor publicado](server.mjs) implementa estas funciones:
 
 - Guarda los datos de entrenamiento en SQLite y detecta conflictos cuando dos dispositivos editan la misma versión.
 - Vincula perfiles de entrenador y cliente mediante invitaciones y permite asignar rutinas según los permisos de cada perfil.
@@ -12,23 +12,27 @@ La versión 0.3 permite planificar la semana, anotar pesos y repeticiones y cons
 
 ## Capturas
 
-Pendientes de publicación las vistas de inicio, planificación semanal y registro de series. Puedes ver la demostración en el [canal de VYRON](https://www.youtube.com/@VyronAPP-7).
+| Inicio | Planificación semanal | Registro de series |
+| :---: | :---: | :---: |
+| ![Panel de inicio](docs/capturas/VYRON-03-Movil-Inicio.png) | ![Rutinas de la semana](docs/capturas/VYRON-04-Movil-Planificacion.png) | ![Series y repeticiones](docs/capturas/VYRON-05-Movil-Entrenamiento.png) |
 
-<!-- Añadir aquí las capturas de escritorio y móvil cuando estén en screenshots/. -->
+Puedes ver la demostración en el [canal de VYRON](https://www.youtube.com/@VyronAPP-7).
 
 ## Instalación y uso
 
-**Pendiente de completar en esta rama.** Puedes instalar las dependencias con Node.js 24 y npm, pero la aplicación todavía no se puede ejecutar desde un clon limpio.
+Con Node.js 24 y npm, abre una terminal y ejecuta estos comandos.
 
 ~~~bash
 git clone https://github.com/vyronapp7-byte/vyron.git
 cd vyron
 npm ci
+npm run build
+npm start
 ~~~
 
-Faltan el código de la interfaz en `src/`, los recursos de `public/` y el script `scripts/build.mjs`. Sin la compilación, el servidor tampoco puede importar `generated/data.mjs`.
+Abre [http://localhost:4318](http://localhost:4318) y usa el perfil de ejemplo para explorar las rutinas. Deja la terminal abierta durante la sesión. Para detener el servidor, pulsa `Ctrl+C`.
 
-Cuando estén disponibles esos archivos, ejecuta `npm run build` y después `npm start`. Abre [localhost:4318](http://localhost:4318) y usa el perfil de ejemplo para explorar las rutinas. Consulta [DEPLOYMENT.md](DEPLOYMENT.md) para ver la configuración local.
+Si cambias la interfaz, vuelve a ejecutar `npm run build` antes de iniciar el servidor. Consulta [DEPLOYMENT.md](DEPLOYMENT.md) para ajustar la configuración local.
 
 ## Estado del proyecto
 
