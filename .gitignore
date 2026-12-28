@@ -1,0 +1,45 @@
+# Dependencias y salidas de compilación
+node_modules/
+dist/
+generated/
+release/
+desktop/VYRON.html
+*.exe
+*.apk
+*.aab
+*.idsig
+out/
+coverage/
+.tooltest/
+__pycache__/
+*.pyc
+
+# Configuración privada y credenciales
+.env
+.env.*
+!.env.example
+*.local
+*.key
+*.pem
+*.p12
+*.pfx
+*.keystore
+*.jks
+
+# Datos locales y copias
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+*.db
+*.db-*
+backups/
+*.zip
+*.log
+
+# Sistema operativo e IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+.codex/
